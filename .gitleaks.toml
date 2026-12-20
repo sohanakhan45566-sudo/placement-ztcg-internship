@@ -1,0 +1,36 @@
+title = "placement-ztcg-internship gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "bearer-token"
+description = "Bearer token detected"
+regex = '''(?i)bearer\s+[a-z0-9\-._~+/]+=*'''
+tags = ["token", "auth"]
+
+[[rules]]
+id = "private-key-block"
+description = "PEM private key block"
+regex = '''-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'''
+tags = ["key", "pem"]
+
+[[rules]]
+id = "aws-access-key"
+description = "AWS access key id"
+regex = '''AKIA[0-9A-Z]{16}'''
+tags = ["aws", "key"]
+
+[[rules]]
+id = "generic-api-key"
+description = "Generic api_key assignment"
+regex = '''(?i)api[_-]?key\s*[:=]\s*['"][a-z0-9]{16,}['"]'''
+tags = ["api", "key"]
+
+[allowlist]
+description = "Allow synthetic fixtures & generator script"
+paths = [
+  '''logs/''',
+  '''scripts/generate_siem_logs.py''',
+  '''README.md''',
+]
