@@ -12,5 +12,5 @@ and a deterministic synthetic SIEM log generator.
 ## Quickstart
 
 ```bash
-git clone https://github.com/<you>/placement-ztcg-internship.git
+git clone https://github.com/sohanakhan45566-sudo/placement-ztcg-internship
 cd placement-ztcg-internship
