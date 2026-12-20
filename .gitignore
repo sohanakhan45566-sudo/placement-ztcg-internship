@@ -1,0 +1,41 @@
+# ---- Environment files ----
+.env
+.env.*
+!.env.example
+config/local.yaml
+config/local.yml
+
+# ---- Keys & certificates ----
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+*_rsa
+*_ecdsa
+
+# ---- Credentials / secrets ----
+secrets.json
+credentials.json
+*.secret
+*token*.json
+
+# ---- Logs (generated) ----
+logs/*.log
+logs/*.jsonl
+!logs/.gitkeep
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
